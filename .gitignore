@@ -1,0 +1,13 @@
+# build output
+/target/
+/crates/fcc-embedded/target/
+/crates/fcc-embedded/Cargo.lock
+
+# private notes
+STUDY_GUIDE.md
+
+# regenerated on every run
+/results/run_experiments.log
+/results/fault_sequence.csv
+
+.DS_Store

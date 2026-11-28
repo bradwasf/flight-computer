@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo test --workspace --release -- --skip sigkilled_replica
+
+  runtime:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo test --release -p fcc-node --test sigkill -- --nocapture
+
+  simulation-sweep:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo build --release -p fcc-sim
+      - run: target/release/fcc-sim campaign --n 3 --seeds 0..10000 --jobs 4
+      - run: target/release/fcc-sim campaign --n 4 --seeds 0..10000 --jobs 4
+      - run: target/release/fcc-sim campaign --n 3 --profile chaos --seeds 0..2000 --jobs 4
+      - run: target/release/fcc-sim campaign --n 4 --profile chaos --seeds 0..2000 --jobs 4
+      - run: target/release/fcc-sim byzantine --seeds 0..1000 --jobs 4
+      - run: target/release/fcc-sim exhaustive --n 3 --jobs 4
+
+  nightly-sweep:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: cargo build --release -p fcc-sim
+      - name: 500,000 triplex flights
+        run: |
+          start=$((GITHUB_RUN_NUMBER * 1000000))
+          target/release/fcc-sim campaign --n 3 --seeds "$start..$((start + 500000))" --jobs 4
+      - name: 500,000 quad flights
+        run: |
+          start=$((GITHUB_RUN_NUMBER * 1000000))
+          target/release/fcc-sim campaign --n 4 --seeds "$start..$((start + 500000))" --jobs 4
+
+  no-std:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup show
+      - run: rustup component add llvm-tools
+      - run: scripts/embedded_size.sh

@@ -1,0 +1,145 @@
+{
+  "budget": 20000,
+  "mutants": [
+    {
+      "mutant": "mut_persistence_off_by_one",
+      "description": "Fault persistence threshold off by one (accuse after 2 faulty frames instead of 3)",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 6,
+        "rule": "HealthyExcluded"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 26,
+        "rule": "HealthyExcluded"
+      }
+    },
+    {
+      "mutant": "mut_skip_crc",
+      "description": "Codec does not verify the CRC",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 0,
+        "rule": "Agreement"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 10,
+        "rule": "Continuity"
+      }
+    },
+    {
+      "mutant": "mut_mean_vote",
+      "description": "Sensor vote takes the mean instead of the mid-value",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 1,
+        "rule": "Validity"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 1,
+        "rule": "Validity"
+      }
+    },
+    {
+      "mutant": "mut_state_from_single_peer",
+      "description": "State snapshot accepted from a single peer instead of a majority",
+      "n3": {
+        "caught": false,
+        "first_failing_seed": null,
+        "rule": null
+      },
+      "n4": {
+        "caught": false,
+        "first_failing_seed": null,
+        "rule": null
+      }
+    },
+    {
+      "mutant": "mut_single_accuser_excludes",
+      "description": "One accusation is enough to exclude a member",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 2,
+        "rule": "HealthyExcluded"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 2,
+        "rule": "HealthyExcluded"
+      }
+    },
+    {
+      "mutant": "mut_no_relay_majority",
+      "description": "Quad input agreement skips the OM(1) relay vote",
+      "n3": {
+        "caught": false,
+        "first_failing_seed": null,
+        "rule": null
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 0,
+        "rule": "Agreement"
+      }
+    },
+    {
+      "mutant": "mut_voter_first_come",
+      "description": "Actuator voter applies the first command it receives",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 1,
+        "rule": "Safety"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 2,
+        "rule": "Safety"
+      }
+    },
+    {
+      "mutant": "mut_clock_plain_average",
+      "description": "Clock sync averages all readings instead of the fault-tolerant midpoint",
+      "n3": {
+        "caught": false,
+        "first_failing_seed": null,
+        "rule": null
+      },
+      "n4": {
+        "caught": false,
+        "first_failing_seed": null,
+        "rule": null
+      }
+    },
+    {
+      "mutant": "mut_hash_skips_integrator",
+      "description": "State hash does not cover the integrator",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 3615,
+        "rule": "ScrubLiveness"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 3445,
+        "rule": "ScrubLiveness"
+      }
+    },
+    {
+      "mutant": "mut_admit_without_shadow",
+      "description": "Readmission without requiring matching shadow outputs",
+      "n3": {
+        "caught": true,
+        "first_failing_seed": 9,
+        "rule": "ExclusionLiveness"
+      },
+      "n4": {
+        "caught": true,
+        "first_failing_seed": 2,
+        "rule": "ExclusionLiveness"
+      }
+    }
+  ]
+}

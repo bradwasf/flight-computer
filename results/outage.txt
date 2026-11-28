@@ -1,0 +1,16 @@
+unstable pole lambda = 1.681 rad/s (time to double 0.412 s)
+modal coordinate z = theta + 0.595 q + -0.00230 z_dot + 0.1124 delta
+recoverable region with 5 deg of deflection: |z| < 6.69 deg
+
+  z at outage start   tolerable outage, analytic   tolerable outage, simulated
+        0.34 deg            2.355 s                      2.340 s
+        0.44 deg            2.002 s                      1.980 s
+        0.74 deg            1.496 s                      1.460 s
+        1.24 deg            1.097 s                      1.060 s
+        2.24 deg            0.691 s                      0.660 s
+        3.24 deg            0.452 s                      0.420 s
+        4.24 deg            0.282 s                      0.260 s
+        5.24 deg            0.150 s                      0.120 s
+        6.24 deg            0.042 s                      0.020 s
+
+worst |z| over 200 nominal windy flights: 2.79 deg -> tolerable outage from there: 0.519 s

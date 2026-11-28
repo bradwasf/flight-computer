@@ -1,0 +1,6 @@
+3 replicas, profile Hypothesis, seeds 0..1000000: 1000000 flights, 3447502 faults injected, 5555.6 simulated flight-hours
+wall 542.4 s on 5 workers: 1844 flights/s, 49.3 M events/s, 7375x real time per worker
+worst case: attitude error 0.859 deg, clock skew 338620 ns (bound 488000), exclusion 5 frames (bound 8), readmission 19 frames (bound 30), scrub 3 frames (bound 4)
+exclusions 2164083, readmissions 2085930, scrubs 168797, flights with fail-safe 0, vehicles lost 0
+flights ending with all live replicas active and in agreement: 1000000 of 1000000
+violations: 0

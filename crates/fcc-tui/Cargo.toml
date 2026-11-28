@@ -1,0 +1,13 @@
+[package]
+name = "fcc-tui"
+description = "Terminal dashboard and chaos console for the redundant flight control computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fcc-core = { path = "../fcc-core" }
+fcc-node = { path = "../fcc-node" }
+ratatui = "0.29"
+crossterm = "0.28"

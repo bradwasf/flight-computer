@@ -1,0 +1,10 @@
+crates/fcc-embedded/target/thumbv7em-none-eabihf/release/fcc-embedded  :
+section              size     addr
+.ARM.exidx             16    65748
+.rodata              1836    65768
+.text               15536   133140
+.comment              154        0
+.ARM.attributes        58        0
+Total               17600
+
+

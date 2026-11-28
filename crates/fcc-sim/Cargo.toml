@@ -1,0 +1,10 @@
+[package]
+name = "fcc-sim"
+description = "Deterministic simulation testing for the redundant flight control computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fcc-core = { path = "../fcc-core", features = ["fault-injection"] }

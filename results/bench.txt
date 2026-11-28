@@ -1,0 +1,8 @@
+one frame, all 3 replicas (every message of the protocol)
+                        time:   [641.37 ns 641.95 ns 642.70 ns]
+one frame, all 4 replicas (every message of the protocol)
+                        time:   [1.6829 µs 1.6839 µs 1.6851 µs]
+vote + sensor health + control law + state hash
+                        time:   [27.740 ns 27.781 ns 27.830 ns]
+encode + decode one Output message (CRC-32 included)
+                        time:   [29.259 ns 29.326 ns 29.394 ns]

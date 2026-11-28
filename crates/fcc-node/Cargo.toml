@@ -1,0 +1,14 @@
+[package]
+name = "fcc-node"
+description = "Multi-process UDP runtime for the redundant flight control computer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fcc-core = { path = "../fcc-core", features = ["fault-injection"] }
+fcc-sim = { path = "../fcc-sim" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"

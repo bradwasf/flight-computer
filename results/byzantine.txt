@@ -1,0 +1,11 @@
+one Byzantine replica at a time, seeds 0..100000 (100000 flights per configuration)
+  3 replicas: 91585 flights violate an invariant (91.58 %)
+      first invariant violated: Agreement in 91585 flights
+      consequences: actuator voter lost its majority (fail-safe raised) in 90848 flights (90.85 %), vehicle lost in 891 (0.89 %), wrong command applied silently in 0
+  4 replicas: 0 flights violate an invariant (0.00 %)
+      consequences: fail-safe raised in 0 flights, vehicle lost in 0
+  minimal counterexample (seed 0, shrunk from 1 to 1 fault(s)): byzantine(0)@483000+150250:r2#4269788619
+      3 replicas: Agreement at frame 25: replica 1 computed Computed { voted: Sample { theta: 275, rate: 1555 }, cmd: -2341, hash: 644943545019241278 } from [Some(Sample { theta: 275, rate: 1246 }), Some(Sample { theta: -12, rate: 3041 }), Some(Sample { theta: 859, rate: 1555 }), None] with members 0b0111; oracle has Some((25, Computed { voted: Sample { theta: 275, rate: 1555 }, cmd: -2341, hash: 644943545019241278 })) from [Some(Sample { theta: 275, rate: 1246 }), Some(Sample { theta: -12, rate: 3041 }), Some(Sample { theta: 860, rate: 1555 }), None] with 0b0111 (states equal: true)
+      3 replicas, letting it run: actuator voter raises fail-safe
+      4 replicas, same seed and schedule: no violation, fail-safe events 0
+      reproduce: cargo run --release -p fcc-sim -- run --n 3 --seed 0 --profile byzantine --faults 'byzantine(0)@483000+150250:r2#4269788619'

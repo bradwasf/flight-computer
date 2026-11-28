@@ -1,0 +1,19 @@
+[package]
+name = "fcc-embedded"
+description = "Minimal bare-metal harness used to measure the flash footprint of fcc-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+fcc-core = { path = "../fcc-core" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+overflow-checks = true
+
+[workspace]

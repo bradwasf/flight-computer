@@ -1,0 +1,17 @@
+{
+  "seed_start": 0,
+  "seed_end": 100000,
+  "flights_each": 100000,
+  "triplex_flights_violating_an_invariant": 91585,
+  "triplex_violation_rate_percent": 91.585,
+  "triplex_first_violated_rule": {"Agreement": 91585},
+  "triplex_failsafe_flights": 90848,
+  "triplex_failsafe_rate_percent": 90.848,
+  "triplex_vehicles_lost": 891,
+  "triplex_silent_wrong_command_flights": 0,
+  "quad_flights_violating_an_invariant": 0,
+  "quad_failsafe_flights": 0,
+  "quad_vehicles_lost": 0,
+  "example_seed": 0,
+  "example_schedule": "byzantine(0)@483000+150250:r2#4269788619"
+}

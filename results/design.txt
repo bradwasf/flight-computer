@@ -1,0 +1,5 @@
+unstable pole 1.681 rad/s, time to double 0.412 s
+LQR gain K [theta_err, q, delta, integral] = [5.0961, 1.8131, 0.3381, 2.3271]
+Kalman gain L (rows theta, q, delta, b) = [0.0555, 0.0146, 0.0902, 0.3991, -0.0000, 0.0009, 0.2367, 2.5125]
+recoverable region of the unstable mode with full authority: |z| < 6.69 deg
+200 windy single-string flights: worst attitude error 0.73 deg, worst deflection 3.37 deg of 5, all stable: true

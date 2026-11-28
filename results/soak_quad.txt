@@ -1,0 +1,8 @@
+ 6:44  up  7:55, 1 user, load averages: 3.42 6.15 8.39
+4 replica processes + plant on loopback UDP, 60 s
+full membership formed from cold start after 0.44 s
+after formation: 2983 frames commanded, max attitude error 0.603 deg, voter membership changes 0, fail-safe episodes 0
+  replica 0: Active, frame overruns 0, state scrubs 0, datagrams rejected 0
+  replica 1: Active, frame overruns 0, state scrubs 1, datagrams rejected 2
+  replica 2: Active, frame overruns 0, state scrubs 1, datagrams rejected 2
+  replica 3: Active, frame overruns 0, state scrubs 1, datagrams rejected 2

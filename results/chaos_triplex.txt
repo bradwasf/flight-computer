@@ -1,0 +1,7 @@
+3 replicas, profile Chaos, seeds 0..100000: 100000 flights, 299750 faults injected, 555.6 simulated flight-hours
+wall 51.1 s on 5 workers: 1959 flights/s, 51.7 M events/s, 7835x real time per worker
+worst case: attitude error 265311942993916.781 deg, clock skew 12072986518 ns (bound 488000), exclusion 0 frames (bound 8), readmission 0 frames (bound 30), scrub 412 frames (bound 4)
+exclusions 0, readmissions 0, scrubs 9509, flights with fail-safe 33378, vehicles lost 1343
+flights ending with all live replicas active and in agreement: 97101 of 100000
+  first seeds that did not: [47, 52, 105, 114, 134, 154, 163, 165, 199, 236, 246, 267, 290, 384, 422, 444]
+violations: 0

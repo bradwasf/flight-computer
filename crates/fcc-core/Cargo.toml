@@ -1,0 +1,29 @@
+[package]
+name = "fcc-core"
+description = "Sans-I/O, no_std, allocation-free redundant flight control computer replica"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+fault-injection = []
+mut_persistence_off_by_one = []
+mut_skip_crc = []
+mut_mean_vote = []
+mut_state_from_single_peer = []
+mut_single_accuser_excludes = []
+mut_no_relay_majority = []
+mut_voter_first_come = []
+mut_clock_plain_average = []
+mut_hash_skips_integrator = []
+mut_admit_without_shadow = []
+
+[dev-dependencies]
+fcc-core = { path = ".", features = ["fault-injection"] }
+proptest = "1"
+criterion = { version = "0.5", default-features = false }
+
+[[bench]]
+name = "step"
+harness = false
