@@ -5,6 +5,7 @@ on:
   pull_request:
   schedule:
     - cron: "17 3 * * *"
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -34,7 +35,7 @@ jobs:
       - run: cargo test --release -p fcc-node --test sigkill -- --nocapture
 
   simulation-sweep:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +49,7 @@ jobs:
       - run: target/release/fcc-sim byzantine --seeds 0..50 --jobs 4
 
   nightly-sweep:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
