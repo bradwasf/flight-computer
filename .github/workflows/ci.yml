@@ -40,12 +40,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: rustup show
       - run: cargo build --release -p fcc-sim
-      - run: target/release/fcc-sim campaign --n 3 --seeds 0..10000 --jobs 4
-      - run: target/release/fcc-sim campaign --n 4 --seeds 0..10000 --jobs 4
-      - run: target/release/fcc-sim campaign --n 3 --profile chaos --seeds 0..2000 --jobs 4
-      - run: target/release/fcc-sim campaign --n 4 --profile chaos --seeds 0..2000 --jobs 4
-      - run: target/release/fcc-sim byzantine --seeds 0..1000 --jobs 4
-      - run: target/release/fcc-sim exhaustive --n 3 --jobs 4
+      # Keep change validation bounded. The large campaigns run in nightly-sweep.
+      - run: target/release/fcc-sim campaign --n 3 --seeds 0..100 --jobs 4
+      - run: target/release/fcc-sim campaign --n 4 --seeds 0..100 --jobs 4
+      - run: target/release/fcc-sim campaign --n 3 --profile chaos --seeds 0..50 --jobs 4
+      - run: target/release/fcc-sim campaign --n 4 --profile chaos --seeds 0..50 --jobs 4
+      - run: target/release/fcc-sim byzantine --seeds 0..50 --jobs 4
 
   nightly-sweep:
     if: github.event_name == 'schedule'
@@ -63,6 +63,10 @@ jobs:
         run: |
           start=$((GITHUB_RUN_NUMBER * 1000000))
           target/release/fcc-sim campaign --n 4 --seeds "$start..$((start + 500000))" --jobs 4
+      - name: Bounded exhaustive checks
+        run: |
+          target/release/fcc-sim exhaustive --n 3 --jobs 4
+          target/release/fcc-sim exhaustive --n 4 --jobs 4
 
   no-std:
     runs-on: ubuntu-latest
